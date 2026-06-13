@@ -16,7 +16,15 @@ dotenv.config();
 const app = express();
 
 app.use(
-  cors()
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://pesbye-frontend.vercel.app",
+      "https://pestcontrolmayfair.uk",
+      "https://www.pestcontrolmayfair.uk",
+    ],
+    credentials: true,
+  })
 );
 
 app.use(express.json());
